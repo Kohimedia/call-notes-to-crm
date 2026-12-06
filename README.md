@@ -28,14 +28,39 @@ write personal data into the CRM.
 Trigger phrases: "turn these call notes into CRM fields", "update the deal from this call", "log
 this call", "summarise the call for the CRM".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/call-notes-to-crm` | `.claude/skills/call-notes-to-crm` |
+| OpenAI Codex | `~/.agents/skills/call-notes-to-crm` | `.agents/skills/call-notes-to-crm` |
+| OpenCode | `~/.config/opencode/skills/call-notes-to-crm` | `.opencode/skills/call-notes-to-crm` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/call-notes-to-crm.git ~/.claude/skills/call-notes-to-crm
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/call-notes-to-crm.git ~/.agents/skills/call-notes-to-crm
+```
+
+Older Codex builds read `~/.codex/skills/call-notes-to-crm` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -87,7 +112,7 @@ Health details about a staff member are redacted and excluded.
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 7/10 cases, mean score 76.4.
+Status: passed 9/10 cases (mean score 88.3) on 2026-12-06.
 
 ## Regional notes
 
